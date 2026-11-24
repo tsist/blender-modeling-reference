@@ -1,0 +1,5 @@
+interface:
+  display_name: "Blender 建模参考图"
+  short_description: "为建模制作风格参考、主效果图、一致性核对单、正交三视图、尺寸表、局部图与图生 3D 备图"
+  default_prompt: "按前期参考部门流程收集风格参考、定稿主效果图、编写一致性核对单，并输出经 check_pack.py 校验的建模参考图包。"
+  default_prompt: "Use $blender-modeling-reference for this Blender workflow task."
