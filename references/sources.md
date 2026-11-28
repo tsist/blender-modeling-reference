@@ -18,11 +18,11 @@
 
 - **中文教程定向搜集**：`./.agents/skills\blender-tutorial-scout\SKILL.md`
 - **工业机械与硬表面结构参考**：`./.agents/skills\simready-hard-surface-research\SKILL.md`
-- **本地教程库**：`<PROJECT_ROOT>/tutorial-library\`
+- **本地教程库**：`<PROJECT_ROOT>\tutorial-library\`
 
 ## 下游建模与生成接力
 
 - **扩散建模与候选筛选**：`./.agents/skills\blender-modeling-workflow\SKILL.md`
 - **硬表面控制笼建模**：`./.agents/skills\blender-hard-surface-modeling\SKILL.md`
 - **Tripo Studio 图生 3D 交接**：`./.agents/skills\tripo-studio-opencli\SKILL.md`
-- **建模工作流参考文档**：`<PROJECT_ROOT>/docs\cli\阶段8建模工作流.md` · `<PROJECT_ROOT>/docs\cli\扩散建模工作流.md`
+- **建模工作流参考文档**：`<PROJECT_ROOT>\docs\cli\阶段8建模工作流.md` · `<PROJECT_ROOT>\docs\cli\扩散建模工作流.md`

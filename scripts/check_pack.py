@@ -112,9 +112,13 @@ class PackChecker:
                 self.issue(field, "expected a nonempty regular file")
                 return None
             if image:
+                if info.st_size > 2 * 1024 * 1024:
+                    raise ValueError("image exceeds 2 MiB")
                 width, height = image_dimensions(path)
                 if width <= 0 or height <= 0:
                     raise ValueError("image dimensions must be positive")
+                if max(width, height) > 2048:
+                    raise ValueError("image longest edge exceeds 2048 px")
         except (OSError, ValueError, RuntimeError) as error:
             self.issue(field, f"cannot read {name!r}: {error}")
             return None

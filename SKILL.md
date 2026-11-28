@@ -50,6 +50,8 @@ python "./.agents/skills\blender-modeling-reference\scripts\check_pack.py" "<图
 
 脚本返回 `pass` 后，再逐张打开图面核对正交投影、跨视角比例、标注位置和视觉观感。完整合同与核查表见 [图包合同、核对单与返修](references/pack-and-checklist.md)。
 
+要把通过校验的图包放入 Blender 工作副本，用 `blenderctl model prepare --manifest <操作清单>` 提交 `reference.stage`。操作的 `pack` 传图包清单，`resources` 传尺寸 CSV 和四张或更多已命名正交图。每个文件都用 `{file, expected_sha256}` 指定绝对路径及小写 SHA-256。尺寸从 `width`、`depth`、`height` 行读取，也可用 `dimension_ids` 对应其他行名。主侧面默认朝 +X，左侧图设 `main_side_axis: "-X"`。候选内的 `REF_` 集合、尺寸框和打包图片都锁定并隐藏渲染。
+
 ## 交给下游
 
 把定稿图包交到建模部门（`blender-modeling-workflow`、`blender-hard-surface-modeling` 或 `tripo-studio-opencli`）时，一次交齐四样东西：
