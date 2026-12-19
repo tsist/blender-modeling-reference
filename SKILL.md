@@ -1,6 +1,6 @@
 ---
 name: blender-modeling-reference
-description: 为 Blender 建模制作全套参考图包，覆盖风格收集、主效果图定稿、一致性核对单、正交三视图、尺寸表、局部图与图生 3D 备图，并用校验脚本核对图包。接到新资产起草参考、已有定稿补视图尺寸或准备图生 3D 输入图时使用。
+description: 为 Blender 建模制作全套参考图包，覆盖风格收集、主效果图定稿、一致性核对单、正交三视图、尺寸表、局部图与图生 3D 备图，并用校验脚本核对图包。接到新资产起草参考、已有定稿补视图尺寸、从已有参考图求参、核对独立视角或准备图生 3D 输入图时使用。
 metadata:
   version: "1.0.0"
 ---
@@ -8,6 +8,8 @@ metadata:
 # Blender 建模参考图
 
 本技能属于 [前期参考部门](https://github.com/tsist/blender-ai-workflow/blob/main/skills/blender-work-methodology/references/departments/reference.md)，负责把模糊的需求落成尺寸明确、视角统一、工艺有据可查的建模参考图包。动刀建模前先把大形、比例和结构关系定清楚，后面布线、展 UV 和材质才少返工。
+
+**已有原图，需要估尺寸。** 按[标定、地标与独立留出](references/reference-fit.md)区分公制尺寸和投影比例。先用 `model reference-fit` 冻结预测，另用 `model reference-check` 核对独立资料。缺少尺度、后缘或独立视角时保留未解项。
 
 ## 怎么做
 
@@ -50,7 +52,7 @@ python "./.agents/skills\blender-modeling-reference\scripts\check_pack.py" "<图
 
 脚本返回 `pass` 后，再逐张打开图面核对正交投影、跨视角比例、标注位置和视觉观感。完整合同与核查表见 [图包合同、核对单与返修](references/pack-and-checklist.md)。
 
-要把通过校验的图包放入 Blender 工作副本，用 `blenderctl model prepare --manifest <操作清单>` 提交 `reference.stage`。操作的 `pack` 传图包清单，`resources` 传尺寸 CSV 和四张或更多已命名正交图。每个文件都用 `{file, expected_sha256}` 指定绝对路径及小写 SHA-256。尺寸从 `width`、`depth`、`height` 行读取，也可用 `dimension_ids` 对应其他行名。主侧面默认朝 +X，左侧图设 `main_side_axis: "-X"`。候选内的 `REF_` 集合、尺寸框和打包图片都锁定并隐藏渲染。
+要把通过校验的图包放入 Blender 工作副本，在 `blenderctl` 根目录设 `$blender = $env:BLENDER_EXE` 指向 Blender 5.3.0 可执行文件，使用 `& ./blenderctl.ps1 --blender $blender model prepare --manifest ./operations.json` 提交 `reference.stage`。操作的 `pack` 传图包清单，`resources` 传尺寸 CSV 和4–8 张已命名正交图。每个文件都用 `{file, expected_sha256}` 指定绝对路径及小写 SHA-256。尺寸从 `width`、`depth`、`height` 行读取，也可用 `dimension_ids` 对应其他行名。主侧面默认朝 +X，左侧图设 `main_side_axis: "-X"`。候选内的 `REF_` 集合、尺寸框和打包图片都锁定并隐藏渲染。
 
 ## 交给下游
 
@@ -76,6 +78,7 @@ python "./.agents/skills\blender-modeling-reference\scripts\check_pack.py" "<图
 
 ## 参考
 
+- [从参考图求参与核对保留视角](references/reference-fit.md)
 - [制作视图、尺寸与局部图](references/views-and-dimensions.md)
 - [图包合同、核对单与返修](references/pack-and-checklist.md)
 - [来源、部门与工具索引](references/sources.md)
